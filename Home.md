@@ -13,18 +13,61 @@ To learn to use this library, we are going to create MovieTrivia, a simple app t
 ## 1. Setup
 To start, create a new Android Studio project, with an empty activity. To include Loopj, copy the dependency from the official website. You can find the dependency under the "Installation and basic usage" section of the website (or just copy the string below). 
 
-#### **1 compile 'com.loopj.android:android-async-http:1.4.9'**
+`compile 'com.loopj.android:android-async-http:1.4.9`
 
 The message "Sync Now" will pop up in the upper right-hand corner. Click it so Gradle will download the library and make it available to your project.
 
 Because the app will connect to the internet, we must declare the appropriate permission for the user to authorise. Open your AndroidManifest.xml file and, just before the application tag, write:
 
-**#### 1 <uses-permission android:name="android.permission.INTERNET"/>**
+`<uses-permission android:name="android.permission.INTERNET"/>`
 
 Now you are ready to start using Loopj in your app.
 
-## 2. Implementation
-We are going to create the simplest possible user interface: just a TextField to enter a search term, a Button to do the search, and a TextView to show the results. Open activity_mail.xml and add the required UI components as shown below.
+## Installation & Basic Usage
+
+### Add maven dependency using Gradle buildscript in format
+
+`
+dependencies {
+  compile 'com.loopj.android:android-async-http:1.4.9'
+}
+`
+
+### Import the http package.
+
+`import com.loopj.android.http.*;`
+
+### Create a new AsyncHttpClient instance and make a request:
+
+    AsyncHttpClient client = new AsyncHttpClient();
+
+    client.get("https://www.google.com", new AsyncHttpResponseHandler() {
+
+    @Override
+    public void onStart() {
+        // called before request is started
+    }
+
+    @Override
+    public void onSuccess(int statusCode, Header[] headers, byte[] response) {
+        // called when response HTTP status is "200 OK"
+    }
+
+    @Override
+    public void onFailure(int statusCode, Header[] headers, byte[] errorResponse, Throwable e) {
+        // called when response HTTP status is "4XX" (eg. 401, 403, 404)
+    }
+
+    @Override
+    public void onRetry(int retryNo) {
+        // called when request is retried
+	}
+    });
+### Resource Link:
+
+[https://code.tutsplus.com/tutorials/an-introduction-to-loopj--cms-26781](https://code.tutsplus.com/tutorials/an-introduction-to-loopj--cms-26781)
+
+[http://loopj.com/android-async-http/](http://loopj.com/android-async-http/)
 
 ![](https://raw.githubusercontent.com/Priyanka-Mohanty/Android-Asynchronous-Http-Client-In-Kotlin/master/Screenshot_20180530-121011.png)
 
